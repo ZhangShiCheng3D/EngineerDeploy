@@ -1,0 +1,381 @@
+# ============================================================================
+# Orbbec SDK v2.7.6 - Git Ignore File
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# 1. 编译输出文件 - 通用
+# ----------------------------------------------------------------------------
+
+# C++ 编译输出
+*.exe
+*.dll
+*.lib
+*.so
+*.so.*
+*.dylib
+*.a
+*.o
+*.obj
+*.out
+*.elf
+*.map
+
+# 静态/动态库（项目特定）
+OrbbecSDK.lib
+OrbbecSDK.dll
+depthengine_2_0.dll
+uvclib.dll
+
+# ----------------------------------------------------------------------------
+# 2. CMake 构建输出
+# ----------------------------------------------------------------------------
+
+# CMake 生成的目录
+build/
+build-*/
+cmake-build-*/
+out/
+Build/
+Builds/
+
+# CMake 生成的文件
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+
+# CMake 预设
+CMakeUserPresets.json
+
+# Ninja
+.ninja_deps
+.ninja_log
+build.ninja
+
+# ----------------------------------------------------------------------------
+# 3. IDE 配置文件
+# ----------------------------------------------------------------------------
+
+# Visual Studio
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.ipch
+*.pch
+*.aps
+*.ncb
+*.tlb
+*.tlh
+*.tmp
+*.VC.db
+*.VC.opendb
+ipch/
+Generated Files/
+
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+*.code-workspace
+
+# CLion / JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+.idea_modules/
+atlassian-ide-plugin.xml
+
+# Eclipse
+.cproject
+.project
+.settings/
+.classpath
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+xcuserdata/
+DerivedData/
+*.moved-aside
+*.xccheckout
+*.xcscmblueprint
+
+# Qt Creator
+*.pro.user
+*.pro.user.*
+*.qbs.user
+*.qbs.user.*
+*.moc
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+*.autosave
+
+# ----------------------------------------------------------------------------
+# 4. 日志和数据文件
+# ----------------------------------------------------------------------------
+
+# 日志文件
+*.log
+logs/
+Log/
+*.log.*
+
+# 运行时数据
+data/
+output/
+Output/
+results/
+Results/
+captured/
+recordings/
+playback/
+
+# 图像/视频输出（示例运行产生）
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.tiff
+*.ply
+*.pcd
+*.bag
+*.avi
+*.mp4
+*.mkv
+
+# 深度图像输出（示例产生）
+DepthImage-*.png
+RgbImage-*.png
+ColorDepImage-*.png
+*.ply
+
+# ----------------------------------------------------------------------------
+# 5. 依赖和包管理
+# ----------------------------------------------------------------------------
+
+# 第三方库（应该通过包管理安装，而非提交）
+third_party/
+3rdparty/
+3rd_party/
+external/
+vendor/
+node_modules/
+
+# Conan
+conan.lock
+conanbuildinfo.*
+conaninfo.txt
+graph_info.json
+
+# vcpkg
+vcpkg_installed/
+
+# ----------------------------------------------------------------------------
+# 6. 操作系统临时文件
+# ----------------------------------------------------------------------------
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Linux
+*~
+.nfs*
+.directory
+.Trash-*
+
+# ----------------------------------------------------------------------------
+# 7. 临时和备份文件
+# ----------------------------------------------------------------------------
+
+# 临时文件
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.bak
+*.backup
+*.orig
+*.rej
+
+# 备份文件
+*.old
+*.bkp
+*.save
+*.autosave
+
+# 补丁文件
+*.patch
+*.diff
+
+# ----------------------------------------------------------------------------
+# 8. 文档生成
+# ----------------------------------------------------------------------------
+
+# Doxygen
+doc/html/
+doc/latex/
+doc/xml/
+Doxyfile.bak
+
+# Sphinx
+_build/
+
+# ----------------------------------------------------------------------------
+# 9. 测试相关
+# ----------------------------------------------------------------------------
+
+# 测试输出
+test_output/
+test_results/
+*.gcov
+*.gcda
+*.gcno
+coverage/
+.coverage
+htmlcov/
+
+# Google Test
+gtest/
+googletest/
+
+# ----------------------------------------------------------------------------
+# 10. 项目特定 - Orbbec SDK
+# ----------------------------------------------------------------------------
+
+# SDK 预编译二进制（如果应该从官方获取）
+# 注意：如果项目中包含这些文件作为分发，请注释掉以下行
+# bin/*.exe
+# bin/*.dll
+# lib/*.lib
+
+# 配置文件（包含敏感信息）
+# OrbbecSDKConfig.xml  # 根据需要决定是否忽略
+
+# 设备固件文件（大文件）
+*.bin
+*.img
+*.fw
+
+# 网络配置（可能包含 IP 信息）
+net_config.json
+network_config.yaml
+
+# 标定文件（设备特定）
+calibration/
+*.calib
+
+# ----------------------------------------------------------------------------
+# 11. 调试和核心转储
+# ----------------------------------------------------------------------------
+
+# 核心转储
+core
+core.*
+*.stackdump
+*.dmp
+
+# 调试符号
+*.pdb
+*.ilk
+
+# AddressSanitizer
+*.asan
+
+# ----------------------------------------------------------------------------
+# 12. 包和压缩文件
+# ----------------------------------------------------------------------------
+
+# 压缩包（SDK 发布包）
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# 安装包
+*.msi
+*.exe  # 安装程序
+
+# ----------------------------------------------------------------------------
+# 例外规则 - 需要保留的文件
+# ----------------------------------------------------------------------------
+
+# 保留特定目录中的 README 和文档
+!/**/README*
+!/**/LICENSE*
+!/**/CHANGELOG*
+!/**/CONTRIBUTING*
+
+# 保留示例数据（如果项目包含示例数据）
+!examples/data/
+!examples/assets/
+
+# 保留第三方库的许可证文件
+!third_party/**/LICENSE*
+!3rdparty/**/LICENSE*
+!third_party/**/COPYING*
+
+# 保留 CMake 模块
+!cmake/
+!CMakeModules/
+
+# 保留 VS Code 推荐配置（如果需要共享）
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# 保留特定的 DLL（如果这些 DLL 是项目必需的运行时组件）
+# !bin/OrbbecSDK.dll
+# !bin/depthengine_2_0.dll
+# !bin/uvclib.dll

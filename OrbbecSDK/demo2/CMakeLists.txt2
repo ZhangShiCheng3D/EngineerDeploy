@@ -1,0 +1,59 @@
+cmake_minimum_required(VERSION 3.10)
+
+if(MSVC)
+    add_compile_options(/utf-8)
+    add_compile_options(/wd4819)
+
+    # ============================================================
+    # 关键修复：强制 Debug 配置也使用 /MD (Release CRT)，
+    # 避免与 Release 编译的 OrbbecSDK.dll 发生 CRT/Heap 不匹配，
+    # 从而根治 STATUS_HEAP_CORRUPTION (0xC0000374) 崩溃。
+    # ============================================================
+    string(REPLACE "/MDd" "/MD" CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG}")
+    string(REPLACE "/MDd" "/MD" CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG}")
+    message(STATUS "[FIX] MSVC Debug flags patched to use /MD for cross-DLL compatibility")
+endif()
+
+project(AobiImgCap)
+
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# OrbbecSDK
+set(OrbbecSDK_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../lib")
+find_package(OrbbecSDK REQUIRED)
+
+# OpenCV
+set(OpenCV_DIR "D:/opencv/build/x64/vc16/lib")
+find_package(OpenCV REQUIRED)
+message(STATUS "OpenCV version: ${OpenCV_VERSION}")
+message(STATUS "OpenCV libraries: ${OpenCV_LIBS}")
+
+# 可执行文件
+add_executable(Aobi_ImgCap
+    Aobi_ImgCap.cpp
+    AoBiCamera.cpp
+)
+
+# 链接库
+target_link_libraries(Aobi_ImgCap
+    ob::OrbbecSDK
+    ${OpenCV_LIBS}
+)
+
+# Windows 复制 DLL 到输出目录
+if(WIN32)
+    add_custom_command(TARGET Aobi_ImgCap POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/../bin"
+        $<TARGET_FILE_DIR:Aobi_ImgCap>)
+    # 复制 OpenCV DLL（Release 与 Debug 均复制，避免运行时缺失）
+    add_custom_command(TARGET Aobi_ImgCap POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "D:/opencv/build/x64/vc16/bin/opencv_world4100.dll"
+        $<TARGET_FILE_DIR:Aobi_ImgCap>)
+    add_custom_command(TARGET Aobi_ImgCap POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "D:/opencv/build/x64/vc16/bin/opencv_world4100d.dll"
+        $<TARGET_FILE_DIR:Aobi_ImgCap>)
+endif()
